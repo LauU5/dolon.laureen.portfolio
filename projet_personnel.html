@@ -1,120 +1,52 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projets Personnels — Laureen Dolon</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créations — Laureen Dolon</title>
+  <meta name="description" content="Affiches et visuels personnels de Laureen Dolon.">
+  <meta name="theme-color" content="#1636D4">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="nav glass">
+  <a class="nav-logo" href="index.html" aria-label="Accueil"><img src="images/favicon.png" alt="" width="36" height="36"></a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="projet_personnel.html" aria-current="page">Créations</a></li>
+    <li><a href="about.html">À propos</a></li>
+  </ul></nav>
+  <button class="son" type="button" aria-pressed="false" aria-label="Activer la musique de fond" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="barre" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+</header>
+<main>
+  <section class="page-title"><h1>Créations</h1><p>Mes affiches, réalisées par passion. Touchez-en une pour l'agrandir.</p></section>
+  <ul class="posters">
+    <li><button class="poster glass" type="button" data-src="images/frutiger_aero.png" data-cap="Frutiger Aero">
+      <img src="images/frutiger_aero.png" alt="Affiche Frutiger Aero" width="741" height="987" loading="lazy" decoding="async">
+      <span>Frutiger Aero<small>Photoshop</small></span>
+    </button></li>
+    <li><button class="poster glass" type="button" data-src="images/Cadeaux Mamie.png" data-cap="Cadeaux d'anniversaire">
+      <img src="images/Cadeaux Mamie.png" alt="Affiche Cadeaux d'anniversaire" width="2480" height="3508" loading="lazy" decoding="async">
+      <span>Cadeaux d'anniversaire<small>Photoshop</small></span>
+    </button></li>
+  </ul>
+  <dialog id="lightbox" class="glass" aria-label="Affiche agrandie">
+    <form method="dialog"><button class="close" aria-label="Fermer">✕</button></form>
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap"></p>
+  </dialog>
 
-    <header>
-        <a href="index.html" class="logo">
-            <img src="images/favicon.png" alt="Logo Portfolio">
-        </a>
-        <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="projets.html">Projets</a></li>
-            <li><a href="projet_personnel.html">Projets personnels</a></li>
-            <li><a href="about.html">À propos</a></li>
 
-        </ul>
-    </header>
-
-    <main class="hero">
-        <div class="hero-inner">
-            <p class="hero-eyebrow">Créations personnelles</p>
-            <h1>Mes <em>Projets personnels</em></h1>
-            <p>Mes créations graphiques réalisées par passion.</p>
-        </div>
-    </main>
-
-      <div class="marquee-wrapper">
-        <div class="marquee-track">
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Photographie</span><span class="sep">✦</span>
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>React</span><span class="sep">✦</span>
-            <span>Typographie</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Docker</span><span class="sep">✦</span>
-            <span>Canva</span><span class="sep">✦</span>
-            <span>Krita</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Python</span><span class="sep">✦</span>
-            <span>Instagram</span><span class="sep">✦</span>
-            <span>Facebook</span><span class="sep">✦</span>
-            <span>LinkedIn</span><span class="sep">✦</span>
-            <span>Tiktok</span><span class="sep">✦</span>
-        </div>
-    </div>
-
-    <section class="projects-section">
-        <div class="posters-grid">
-            <article class="poster-card" onclick="openLightbox(this)">
-                <div class="poster-img">
-                    <img src="images/frutiger_aero.png" alt="Frutiger Aero">
-                </div>
-                <div class="poster-info">
-                    <h3 class="poster-title">Frutiger Aero</h3>
-                    <p class="poster-desc">Photoshop</p>
-                </div>
-            </article>
-            
-            <article class="poster-card" onclick="openLightbox(this)">
-                <div class="poster-img">
-                    <img src="images/Cadeaux Mamie.png" alt="Cadeaux Mamie">
-                </div>
-                <div class="poster-info">
-                    <h3 class="poster-title">Cadeaux Anniversaire</h3>
-                    <p class="poster-desc">Photoshop</p>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-            <img id="lightbox-img" src="" alt="">
-            <p id="lightbox-caption"></p>
-        </div>
-    </div>
-
-    <div class="page-overlay"></div>
-
-    <script>
-        function openLightbox(card) {
-            const img = card.querySelector('img');
-            const caption = card.querySelector('.poster-title').innerText;
-            document.getElementById('lightbox-img').src = img.src;
-            document.getElementById('lightbox-img').alt = img.alt;
-            document.getElementById('lightbox-caption').innerText = caption;
-            const lb = document.getElementById('lightbox');
-            lb.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeLightbox();
-        });
-    </script>
-    <script src="script.js"></script>
+</main>
+<footer class="foot"><p>© 2026 Laureen Dolon · BUT MMI, IUT de Troyes</p></footer>
+<script src="script.js" defer></script>
 </body>
 </html>

@@ -1,167 +1,180 @@
-// ── TRANSITION DE PAGE ──
-window.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('.page-overlay').classList.add('hide');
-});
+// ── Scripts propres à chaque page (relancés après chaque changement de page) ──
+function initPage() {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  document.querySelectorAll('.poster').forEach(b => b.addEventListener('click', () => {
+    const img = document.getElementById('lb-img');
+    img.src = b.dataset.src;
+    img.alt = 'Affiche ' + b.dataset.cap;
+    document.getElementById('lb-cap').textContent = b.dataset.cap;
+    lb.showModal();
+  }));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+}
+initPage();
 
-document.querySelectorAll('a').forEach(link => {
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('http')) return;
-    link.addEventListener('click', e => {
-        e.preventDefault();
-        const overlay = document.querySelector('.page-overlay');
-        overlay.classList.remove('hide');
-        overlay.classList.add('show');
-        setTimeout(() => { window.location.href = href; }, 600);
-    });
-});
-
-// ── LUEUR QUI SUIT LE CURSEUR ──
-const cursor = document.createElement('div');
-cursor.className = 'cursor-glow';
-document.body.appendChild(cursor);
-
-let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-let cx = mx, cy = my;
-
-document.addEventListener('mousemove', e => {
-    mx = e.clientX;
-    my = e.clientY;
-});
-
-(function animate() {
-    cx += (mx - cx) * 0.08;
-    cy += (my - cy) * 0.08;
-    cursor.style.transform = `translate(${cx - 200}px, ${cy - 200}px)`;
-    requestAnimationFrame(animate);
-})();
-
-// ── CURSEUR PERSONNALISÉ ──
-const dot = document.createElement("div");
-dot.className = "custom-cursor-dot";
-const ring = document.createElement("div");
-ring.className = "custom-cursor-ring";
-document.body.appendChild(dot);
-document.body.appendChild(ring);
-
-let mx2 = 0, my2 = 0, rx = 0, ry = 0;
-
-document.addEventListener("mousemove", e => {
-    mx2 = e.clientX;
-    my2 = e.clientY;
-    dot.style.left = mx2 + "px";
-    dot.style.top = my2 + "px";
-});
-
-(function animateRing() {
-    rx += (mx2 - rx) * 0.12;
-    ry += (my2 - ry) * 0.12;
-    ring.style.left = rx + "px";
-    ring.style.top = ry + "px";
-    requestAnimationFrame(animateRing);
-})();
-
-document.querySelectorAll("a, button, .filter-btn").forEach(el => {
-    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
-    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
-});
-
-document.querySelectorAll(".poster-card").forEach(el => {
-    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-zoom"));
-    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-zoom"));
-});
-
-// ── BULLES DE FOND ──
-const bubblesContainer = document.createElement("div");
-bubblesContainer.className = "bubbles-container";
-document.body.appendChild(bubblesContainer);
-
-const NUM_BUBBLES = 20;
-const bubbles = [];
-
-function rand(min, max) {
-    return Math.random() * (max - min) + min;
+// ── Les bulles du ciel réagissent légèrement au scroll ──
+const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduit) {
+  const sky = document.querySelector('.sky');
+  addEventListener('scroll', () => sky.style.setProperty('--y', scrollY), { passive: true });
 }
 
-for (let i = 0; i < NUM_BUBBLES; i++) {
-    const b = document.createElement("div");
-    b.className = "bubble";
-    const size = rand(35, 120);
-    b.style.cssText = `
-        width: ${size}px;
-        height: ${size}px;
-        position: fixed;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 0;
-    `;
-    const inner = document.createElement("div");
-    inner.className = "bubble-inner";
-    b.appendChild(inner);
-    bubblesContainer.appendChild(b);
+// ── Navigation sans rechargement ──
+// Le contenu (<main>) est remplacé sans recharger la page : la musique n'est donc jamais coupée.
+// Si quelque chose échoue, on retombe sur une navigation normale.
+const racine = document.documentElement;
+if (!document.startViewTransition) racine.classList.add('no-vt');
+let enCours = false;
 
-    // Etat de la bulle
-    bubbles.push({
-        el: b,
-        inner: inner,
-        x: rand(0, window.innerWidth),
-        y: rand(0, window.innerHeight),
-        vx: rand(-0.4, 0.4),
-        vy: rand(-0.4, 0.4),
-        size: size,
-        repX: 0,
-        repY: 0,
-    });
+const fichier = p => p.split('/').pop() || 'index.html';
+const majNav = chemin => {
+  document.querySelectorAll('.nav nav a').forEach(a => {
+    const ici = fichier(new URL(a.href).pathname) === fichier(chemin);
+    if (ici) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+};
+
+async function aller(url, { push = true, x = null, y = null } = {}) {
+  if (enCours) return;
+  enCours = true;
+  let doc;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    if (!doc.querySelector('main')) throw new Error('pas de <main>');
+  } catch (_) {
+    location.href = url; // repli : navigation classique
+    return;
+  }
+  const changer = () => {
+    document.title = doc.title;
+    const meta = document.querySelector('meta[name="description"]');
+    const nouvelle = doc.querySelector('meta[name="description"]');
+    if (meta && nouvelle) meta.content = nouvelle.content;
+    if (push) history.pushState({}, '', url);
+    const main = document.querySelector('main');
+    main.replaceWith(document.adoptNode(doc.querySelector('main')));
+    majNav(new URL(url, location.href).pathname);
+    scrollTo(0, 0);
+    initPage();
+    const m = document.querySelector('main');
+    m.setAttribute('tabindex', '-1');
+    m.focus({ preventScroll: true });
+  };
+  try {
+    if (reduit) {
+      changer();
+    } else if (document.startViewTransition) {
+      racine.style.setProperty('--vt-x', (x ?? innerWidth / 2) + 'px');
+      racine.style.setProperty('--vt-y', (y ?? innerHeight * 0.65) + 'px');
+      await document.startViewTransition(changer).finished;
+    } else {
+      racine.classList.add('quitte');
+      await new Promise(r => setTimeout(r, 280));
+      changer();
+      racine.classList.remove('quitte');
+    }
+  } finally {
+    enCours = false;
+  }
 }
 
-// Animation libre
-let mouseX = -999, mouseY = -999;
-
-document.addEventListener("mousemove", e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname)) return;
+  if (u.hash && u.pathname === location.pathname) return; // ancre dans la même page
+  e.preventDefault();
+  if (u.pathname === location.pathname) { scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' }); return; }
+  let x = e.clientX, y = e.clientY;
+  if (e.detail === 0) { // activation au clavier : on part du centre du lien
+    const r = a.getBoundingClientRect();
+    x = r.left + r.width / 2; y = r.top + r.height / 2;
+  }
+  aller(u.href, { x, y });
 });
+addEventListener('popstate', () => aller(location.href, { push: false }));
 
-(function animateBubbles() {
-    bubbles.forEach(b => {
-        // Dérive aléatoire légère
-        b.vx += rand(-0.02, 0.02);
-        b.vy += rand(-0.02, 0.02);
+// Musique de fond : désactivée par défaut, chargée seulement au clic, reprise entre les pages
+(() => {
+  const btn = document.querySelector('.son');
+  if (!btn) return;
+  // ➜ Colle ici ton lien : fichier MP3 ('audio/musique.mp3'), lien Spotify ou lien YouTube
+  const SRC = 'audio/LEASE.mp3', KEY = 'son';
 
-        // Limite de vitesse
-        const maxSpeed = 0.6;
-        b.vx = Math.max(-maxSpeed, Math.min(maxSpeed, b.vx));
-        b.vy = Math.max(-maxSpeed, Math.min(maxSpeed, b.vy));
-
-        b.x += b.vx;
-        b.y += b.vy;
-
-        // Rebond sur les bords
-        if (b.x < -b.size) b.x = window.innerWidth + b.size;
-        if (b.x > window.innerWidth + b.size) b.x = -b.size;
-        if (b.y < -b.size) b.y = window.innerHeight + b.size;
-        if (b.y > window.innerHeight + b.size) b.y = -b.size;
-
-        // Répulsion curseur
-        const dx = mouseX - b.x;
-        const dy = mouseY - b.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const repulseRadius = 180;
-
-        let targetRepX = 0, targetRepY = 0;
-        if (dist < repulseRadius && dist > 0) {
-            const force = (repulseRadius - dist) / repulseRadius;
-            const angle = Math.atan2(dy, dx);
-            targetRepX = -Math.cos(angle) * force * 100;
-            targetRepY = -Math.sin(angle) * force * 100;
-        }
-
-        b.repX += (targetRepX - b.repX) * 0.1;
-        b.repY += (targetRepY - b.repY) * 0.1;
-
-        b.el.style.left = b.x + "px";
-        b.el.style.top = b.y + "px";
-        b.inner.style.transform = `translate(${b.repX}px, ${b.repY}px)`;
+  // Spotify / YouTube : on affiche leur lecteur officiel dans un panneau en verre
+  const embedDepuis = u => {
+    let m;
+    if ((m = u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/)))
+      return { src: `https://open.spotify.com/embed/${m[1]}/${m[2]}`, hauteur: '152px' };
+    if ((m = u.match(/youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/)([\w-]{11})|youtu\.be\/([\w-]{11})/))) {
+      const id = m[1] || m[2];
+      return { src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&loop=1&playlist=${id}&rel=0`, ratio: '16 / 9' };
+    }
+    if ((m = u.match(/youtube\.com\/playlist\?(?:[^#]*&)?list=([\w-]+)/)))
+      return { src: `https://www.youtube-nocookie.com/embed/videoseries?list=${m[1]}&autoplay=1&loop=1&rel=0`, ratio: '16 / 9' };
+    return null;
+  };
+  const embed = embedDepuis(SRC);
+  if (embed) {
+    let panneau = null;
+    const etat = ouvert => {
+      btn.setAttribute('aria-pressed', ouvert);
+      btn.setAttribute('aria-label', ouvert ? 'Fermer le lecteur de musique' : 'Ouvrir le lecteur de musique');
+    };
+    const fermer = () => { if (panneau) { panneau.remove(); panneau = null; } etat(false); };
+    btn.hidden = false;
+    etat(false);
+    btn.addEventListener('click', () => {
+      if (panneau) return fermer();
+      panneau = document.createElement('div');
+      panneau.className = 'lecteur glass';
+      const f = document.createElement('iframe');
+      f.src = embed.src; // chargé seulement au clic
+      f.title = 'Lecteur de musique';
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      if (embed.hauteur) f.style.height = embed.hauteur;
+      if (embed.ratio) f.style.aspectRatio = embed.ratio;
+      panneau.append(f);
+      document.body.append(panneau);
+      etat(true);
     });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && panneau) { fermer(); btn.focus(); } });
+    return;
+  }
+  let audio = null;
+  const lire = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (_) { return {}; } };
+  const noter = o => { try { sessionStorage.setItem(KEY, JSON.stringify({ ...lire(), ...o })); } catch (_) {} };
+  const afficher = on => {
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Couper la musique de fond' : 'Activer la musique de fond');
+  };
+  const piste = () => {
+    if (audio) return audio;
+    audio = new Audio(SRC);
+    audio.loop = true;
+    audio.volume = 0.25;
+    const t = lire().t || 0;
+    audio.addEventListener('loadedmetadata', () => { if (t && t < audio.duration) audio.currentTime = t; }, { once: true });
+    audio.addEventListener('error', () => { afficher(false); noter({ on: false }); console.warn('Musique : impossible de lire', SRC, '(fichier introuvable ou lien non reconnu)'); });
+    return audio;
+  };
+  const jouer = async () => {
+    try { await piste().play(); afficher(true); noter({ on: true }); }
+    catch (_) { afficher(false); } // lecture refusée par le navigateur : un clic suffira
+  };
+  const couper = () => {
+    if (audio) { audio.pause(); noter({ t: audio.currentTime }); }
+    afficher(false); noter({ on: false });
+  };
+  const sauver = () => { if (audio && !audio.paused) noter({ t: audio.currentTime }); };
 
-    requestAnimationFrame(animateBubbles);
+  btn.hidden = false;
+  btn.addEventListener('click', () => (btn.getAttribute('aria-pressed') === 'true' ? couper() : jouer()));
+  addEventListener('pagehide', sauver);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sauver(); });
+  if (lire().on) jouer();
 })();

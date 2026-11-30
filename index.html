@@ -1,93 +1,56 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTFOLIO</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laureen Dolon — Portfolio</title>
+  <meta name="description" content="Portfolio de Laureen Dolon, étudiante en BUT MMI : développement web, design graphique et création numérique.">
+  <meta name="theme-color" content="#1636D4">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-    <a href="index.html" class="logo">
-        <img src="images/favicon.png" alt="Logo Portfolio">
-    </a>
-    <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="projets.html">Projets</a></li>
-        <li><a href="projet_personnel.html">Projets personnels</a></li>
-        <li><a href="about.html">À propos</a></li>
-
-    </ul>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="nav glass">
+  <a class="nav-logo" href="index.html" aria-label="Accueil"><img src="images/favicon.png" alt="" width="36" height="36"></a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="index.html" aria-current="page">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="projet_personnel.html">Créations</a></li>
+    <li><a href="about.html">À propos</a></li>
+  </ul></nav>
+  <button class="son" type="button" aria-pressed="false" aria-label="Activer la musique de fond" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="barre" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
 </header>
-
-    <main class="hero">
-        <div class="hero-inner">
-            <p class="hero-eyebrow">Création & Web</p>
-            <h1>Laureen <em>Dolon</em></h1>
-            <p>Une étudiante touche a tous les domaines du web et du design.</p>
-            <a href="projets.html" class="hero-cta">Voir mes projets →</a>
-            <div class="deco-line"></div>
-        </div>
-    </main>
-
-    <!-- Banderole défilante -->
-    <div class="marquee-wrapper">
-        <div class="marquee-track">
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Photographie</span><span class="sep">✦</span>
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>React</span><span class="sep">✦</span>
-            <span>Typographie</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Docker</span><span class="sep">✦</span>
-            <span>Canva</span><span class="sep">✦</span>
-            <span>Krita</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Python</span><span class="sep">✦</span>
-            <span>Instagram</span><span class="sep">✦</span>
-            <span>Facebook</span><span class="sep">✦</span>
-            <span>LinkedIn</span><span class="sep">✦</span>
-            <span>Tiktok</span><span class="sep">✦</span>
-        </div>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="pill">Étudiante en BUT MMI · Troyes</p>
+      <h1>Laureen Dolon</h1>
+      <p class="lead">Je conçois des sites et des visuels soignés, du code au design.</p>
+      <div class="actions">
+        <a class="btn" href="projets.html">Voir mes projets</a>
+        <a class="btn btn-ghost" href="about.html">Me découvrir</a>
+      </div>
     </div>
+    <div class="orb" aria-hidden="true"><img src="images/moi.jpg" alt="" width="220" height="220"></div>
+  </section>
+  <section class="band glass" aria-label="Compétences"><ul class="chips" aria-label="Compétences"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>Docker</li><li>Photoshop</li><li>Illustrator</li><li>Figma</li><li>Photographie</li></ul></section>
+  <section class="bento" aria-label="Sections du portfolio">
+    <a class="tile tile-big glass" href="projets.html">
+      <img src="images/Framed.png" alt="Site de l'escape game FRAMED" width="1422" height="772">
+      <div><h2>Projets</h2><p>Sites web, bases de données et identités visuelles réalisés en cours.</p></div>
+    </a>
+    <a class="tile glass" href="projet_personnel.html"><h2>Créations</h2><p>Affiches et visuels faits par passion.</p></a>
+    <a class="tile glass" href="about.html"><h2>À propos</h2><p>Parcours, outils et CV.</p></a>
+  </section>
 
-    <!-- Cartes -->
-    <section class="cards-section cards-section--three">
-            <a href="projets.html" class="card">
-            <div class="card-tag">Réalisations</div>
-            <h2 class="card-title">Mes <em>Projets</em></h2>
-            <p class="card-desc">Projets réalisés dans le cadre scolaire et professionnel.</p>
-            <span class="card-link">Explorer →</span>
-        </a>
-        <a href="projet_personnel.html" class="card">
-            <div class="card-tag">Créations</div>
-            <h2 class="card-title">Projets <em>Personnels</em></h2>
-            <p class="card-desc">Sites web et affiches graphiques — mes créations personnelles.</p>
-            <span class="card-link">Découvrir →</span>
-        </a>
-        <a href="about.html" class="card">
-            <div class="card-tag">Identité</div>
-            <h2 class="card-title">À <em>Propos</em></h2>
-            <p class="card-desc">Mon parcours, mes passions et mes outils.</p>
-            <span class="card-link">Me découvrir →</span>
-        </a>
-    </section>
-
-    <!-- Overlay de transition -->
-    <div class="page-overlay"></div>
-
-    
-    <script src="script.js"></script>
+</main>
+<footer class="foot"><p>© 2026 Laureen Dolon · BUT MMI, IUT de Troyes</p></footer>
+<script src="script.js" defer></script>
 </body>
 </html>

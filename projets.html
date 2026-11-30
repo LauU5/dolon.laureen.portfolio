@@ -1,161 +1,98 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio — Découvrez mes projets web et créations : HTML, CSS, JavaScript, design et photographie.">
-    <meta name="theme-color" content="#ffffff">
-    <title>PORTFOLIO</title>
-    <!-- Preconnect pour réduire la latence des ressources externes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- font-display=swap évite le texte invisible pendant le chargement (FOIT) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <!-- Préchargement du CSS critique -->
-    <link rel="preload" href="style.css" as="style">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projets — Laureen Dolon</title>
+  <meta name="description" content="Projets web et design réalisés en BUT MMI.">
+  <meta name="theme-color" content="#1636D4">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-    <a href="index.html" class="logo">
-        <img src="images/favicon.png" alt="Logo Portfolio">
-    </a>
-    <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="projets.html">Projets</a></li>
-        <li><a href="projet_personnel.html">Projets personnels</a></li>
-        <li><a href="about.html">À propos</a></li>
-
-    </ul>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="nav glass">
+  <a class="nav-logo" href="index.html" aria-label="Accueil"><img src="images/favicon.png" alt="" width="36" height="36"></a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html" aria-current="page">Projets</a></li>
+    <li><a href="projet_personnel.html">Créations</a></li>
+    <li><a href="about.html">À propos</a></li>
+  </ul></nav>
+  <button class="son" type="button" aria-pressed="false" aria-label="Activer la musique de fond" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="barre" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
 </header>
-
-    <main class="hero">
-        <div class="hero-inner">
-            <p class="hero-eyebrow">Mes réalisations</p>
-            <h1>Mes <em>Projets</em></h1>
-            <p>Découvrez l'ensemble de mes créations et réalisations.</p>
-        </div>
-    </main>
-
-    <!-- Banderole défilante -->
-    <div class="marquee-wrapper">
-        <div class="marquee-track">
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Photographie</span><span class="sep">✦</span>
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>React</span><span class="sep">✦</span>
-            <span>Typographie</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Docker</span><span class="sep">✦</span>
-            <span>Canva</span><span class="sep">✦</span>
-            <span>Krita</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Python</span><span class="sep">✦</span>
-            <span>Instagram</span><span class="sep">✦</span>
-            <span>Facebook</span><span class="sep">✦</span>
-            <span>LinkedIn</span><span class="sep">✦</span>
-            <span>Tiktok</span><span class="sep">✦</span>
-        </div>
-    </div>
-
-    <!-- Grille projets -->
-    <section class="projects-section">
-
-        <article class="project-card">
-            <div class="project-img project-img--empty">
-                <img src="images/sae105.png" alt="Image du projet 1" width="600" height="400" fetchpriority="high" decoding="async">
-            </div>
-            <div class="project-info">
-                <div class="project-tags">
-                    <span class="project-tag">HTML</span>
-                    <span class="project-tag">CSS</span>
-                    <span class="project-tag">JSON</span>
-                </div>
-                <h2 class="project-title">Développement d'un site sur Warframe </h2>
-                <p class="project-desc">Ce projet m'as permis d'utiliser une base de donnée JSON pour stocker les informations sur les personnages de Warframe.</p>
-                <a href="http://sae105.mmi25h15.mmi-troyes.fr/index.php" class="project-link">Voir le projet →</a>
-            </div>
-        </article>
-
-        <article class="project-card project-card--reverse">
-            <div class="project-img project-img--empty">
-                <img src="images/sae203.png" alt="Image du projet 2" width="600" height="400" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
-                <div class="project-tags">
-                    <span class="project-tag">MySQL</span>
-                    <span class="project-tag">HTML</span>
-                    <span class="project-tag">CSS</span>
-                </div>
-                <h2 class="project-title">Développement d'un site avec un base de données</h2>
-                <p class="project-desc">Ce projet m'as permis de comprendre l'utilisation d'une base de données pour stocker et récupérer des informations sur un site web.</p>
-                <a href="https://sae203.mmi25h15.mmi-troyes.fr/" class="project-link">Voir le projet →</a>
-            </div>
-        </article>
-
-        <article class="project-card project-card--reverse">
-            <div class="project-img project-img--empty">
-                <img src="images/sae103.png" alt="Image du projet 1" width="600" height="400" fetchpriority="high" decoding="async">
-            </div>
-            <div class="project-info">
-                <div class="project-tags">
-                    <span class="project-tag">Photoshop</span>
-                    <span class="project-tag">Illustrator</span>
-                </div>
-                <h2 class="project-title">Conception graphique (Charte graphique)</h2>
-                <p class="project-desc">Ce projet m'as permis de comprendre l'importance d'une charte graphique dans la création d'une identité visuelle cohérente.</p>
-                <a href="pdf/WS103_livrable_02_charte_graphique_H_Dolon_Laureen.pdf" class="project-link">Voir le projet →</a>
-            </div>
-        </article>
-
-         <article class="project-card project-card--reverse">
-            <div class="project-img project-img--empty">
-                <img src="images/New_Yorker.jpg" alt="Image du projet 1" width="600" height="400" fetchpriority="high" decoding="async">
-            </div>
-            <div class="project-info">
-                <div class="project-tags">
-                    <span class="project-tag">Canva</span>
-                    <span class="project-tag">Illustrator</span>
-                </div>
-                <h2 class="project-title">Cover du magazine New Yorker</h2>
-                <p class="project-desc">Lors de ce projet, j'ai créé un moodboard pour définir l'atmosphère et les éléments visuels de mon projet.</p>
-                <a href="pdf/WR209_H_Dolon_Laureen_Moodboard.pdf" class="project-link">Voir le projet →</a>
-            </div>
-        </article>
-
-        <article class="project-card project-card--reverse">
-            <div class="project-img project-img--empty">
-                <img src="images/Framed.png" alt="Image du projet 1" width="600" height="400" fetchpriority="high" decoding="async">
-            </div>
-            <div class="project-info">
-                <div class="project-tags">
-                    <span class="project-tag">HTML</span>
-                    <span class="project-tag">CSS</span>
-                    <span class="project-tag">PHP</span>
-                    <span class="project-tag">SQL</span>
-                </div>
-                <h2 class="project-title">Mise en place d'un site évenementiel : FRAMED </h2>
-                <p class="project-desc">Lors de ce projet, nous avons du crées un escape game nocturne, ma mission faire le site de l'evenement.</p>
-                <a href="https://sae202.mmi25h15.mmi-troyes.fr/index.php?action=accueil" class="project-link">Voir le projet →</a>
-            </div>
-        </article>
-
-    </section>
-
-    <!-- Overlay de transition -->
-    <div class="page-overlay"></div>
-
-    
-    <script src="script.js" defer></script>
+<main>
+  <section class="page-title"><h1>Projets</h1><p>Mes réalisations de cours : développement, bases de données et design.</p></section>
+  <section class="win-grid">
+    <article class="win glass">
+      <div class="win-bar" aria-hidden="true"><b></b><b></b><b></b></div>
+      <img src="images/sae105.png" alt="Aperçu : Site sur Warframe" width="1372" height="936" fetchpriority="high" decoding="async">
+      <div class="win-body">
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JSON</li></ul>
+        <h2>Site sur Warframe</h2>
+        <p>Une base de données JSON stocke les personnages du jeu et alimente toutes les pages du site.</p>
+        <a class="btn btn-sm" href="http://sae105.mmi25h15.mmi-troyes.fr/index.php">Voir le site</a>
+      </div>
+    </article>
+    <article class="win glass">
+      <div class="win-bar" aria-hidden="true"><b></b><b></b><b></b></div>
+      <img src="images/sae203.png" alt="Aperçu : Site avec base de données" width="1867" height="956" loading="lazy" decoding="async">
+      <div class="win-body">
+        <ul class="tags"><li>MySQL</li><li>HTML</li><li>CSS</li></ul>
+        <h2>Site avec base de données</h2>
+        <p>Stocker et récupérer des informations dans une base MySQL pour construire un site dynamique.</p>
+        <a class="btn btn-sm" href="https://sae203.mmi25h15.mmi-troyes.fr/">Voir le site</a>
+      </div>
+    </article>
+    <article class="win glass">
+      <div class="win-bar" aria-hidden="true"><b></b><b></b><b></b></div>
+      <img src="images/Framed.png" alt="Aperçu : FRAMED, site d'un escape game" width="1422" height="772" loading="lazy" decoding="async">
+      <div class="win-body">
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>PHP</li><li>SQL</li></ul>
+        <h2>FRAMED, site d'un escape game</h2>
+        <p>Création du site de l'événement d'un escape game nocturne, en PHP avec base de données.</p>
+        <a class="btn btn-sm" href="https://sae202.mmi25h15.mmi-troyes.fr/index.php?action=accueil">Voir le site</a>
+      </div>
+    </article>
+    <article class="win glass">
+      <div class="win-bar" aria-hidden="true"><b></b><b></b><b></b></div>
+      <img src="images/sae103.png" alt="Aperçu : Charte graphique" width="920" height="608" loading="lazy" decoding="async">
+      <div class="win-body">
+        <ul class="tags"><li>Photoshop</li><li>Illustrator</li></ul>
+        <h2>Charte graphique</h2>
+        <p>Définir une identité visuelle cohérente : logo, couleurs, typographies et règles d'usage.</p>
+        <a class="btn btn-sm" href="pdf/WS103_livrable_02_charte_graphique_H_Dolon_Laureen.pdf">Ouvrir le PDF</a>
+      </div>
+    </article>
+    <article class="win glass">
+      <div class="win-bar" aria-hidden="true"><b></b><b></b><b></b></div>
+      <img src="images/New_Yorker.jpg" alt="Aperçu : Cover du New Yorker" width="1800" height="2400" loading="lazy" decoding="async">
+      <div class="win-body">
+        <ul class="tags"><li>Canva</li><li>Illustrator</li></ul>
+        <h2>Cover du New Yorker</h2>
+        <p>Un moodboard pour fixer l'ambiance et les éléments visuels d'une couverture de magazine.</p>
+        <a class="btn btn-sm" href="pdf/WR209_H_Dolon_Laureen_Moodboard.pdf">Ouvrir le PDF</a>
+      </div>
+    </article>
+    <article class="win glass">
+      <div class="win-bar" aria-hidden="true"><b></b><b></b><b></b></div>
+      <img src="images/interview.png" alt="Aperçu : Intro de l'interview" width="1700" height="2400" loading="lazy" decoding="async">
+      <div class="win-body">
+        <ul class="tags"><li>Canva</li><li>Illustrator</li></ul>
+        <h2>Interview</h2>
+        <p>Nous avons réalisé en groupe une interview filmée dans le cadre de la SAE. Le projet consistait à préparer, organiser et tourner une interview complète en respectant les étapes de pré‑production : choix du sujet, axes de questions,
+          répartition des rôles et préparation du matériel. J’ai participé au tournage en réalisant des plans typiques d’interview.</p>
+        <a class="btn btn-sm" href="https://youtu.be/Qz3iM0f63YQ?si=OmqSwdC2hWIMbDVT">Voir la vidéo</a>
+      </div>
+    </article>
+  </section>
+</main>
+<footer class="foot"><p>© 2026 Laureen Dolon · BUT MMI, IUT de Troyes</p></footer>
+<script src="script.js" defer></script>
 </body>
 </html>

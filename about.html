@@ -1,162 +1,50 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTFOLIO | À Propos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos — Laureen Dolon</title>
+  <meta name="description" content="Parcours, outils et CV de Laureen Dolon.">
+  <meta name="theme-color" content="#1636D4">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-    <a href="index.html" class="logo">
-        <img src="images/favicon.png" alt="Logo Portfolio">
-    </a>
-    <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="projets.html">Projets</a></li>
-        <li><a href="projet_personnel.html">Projets personnels</a></li>
-        <li><a href="about.html">À propos</a></li>
-
-    </ul>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="nav glass">
+  <a class="nav-logo" href="index.html" aria-label="Accueil"><img src="images/favicon.png" alt="" width="36" height="36"></a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="projet_personnel.html">Créations</a></li>
+    <li><a href="about.html" aria-current="page">À propos</a></li>
+  </ul></nav>
+  <button class="son" type="button" aria-pressed="false" aria-label="Activer la musique de fond" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="barre" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
 </header>
-
-    <main class="hero about-hero">
-        <div class="hero-inner">
-            <p class="hero-eyebrow">Qui suis-je ?</p>
-            <h1>À <em>Propos</em></h1>
-            <p>Apprenez à me connaître, mon parcours et mes inspirations.</p>
-        </div>
-    </main>
-
-    <div class="marquee-wrapper">
-        <div class="marquee-track">
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Photographie</span><span class="sep">✦</span>
-            <span>HTML</span><span class="sep">✦</span>
-            <span>CSS</span><span class="sep">✦</span>
-            <span>JavaScript</span><span class="sep">✦</span>
-            <span>React</span><span class="sep">✦</span>
-            <span>Typographie</span><span class="sep">✦</span>
-            <span>Responsive</span><span class="sep">✦</span>
-            <span>Docker</span><span class="sep">✦</span>
-            <span>Canva</span><span class="sep">✦</span>
-            <span>Krita</span><span class="sep">✦</span>
-            <span>Photoshop</span><span class="sep">✦</span>
-            <span>Illustrator</span><span class="sep">✦</span>
-            <span>Python</span><span class="sep">✦</span>
-            <span>Instagram</span><span class="sep">✦</span>
-            <span>Facebook</span><span class="sep">✦</span>
-            <span>LinkedIn</span><span class="sep">✦</span>
-            <span>Tiktok</span><span class="sep">✦</span>
-        </div>
+<main>
+  <section class="page-title"><h1>À propos</h1><p>Passionnée par la création numérique, j'aime autant le design que le code. Curieuse et appliquée, j'apprends en continu pour concevoir des projets soignés.</p></section>
+  <section class="about-grid">
+    <div class="glass panel"><h2>Outils</h2>
+      <div><h3>Design et image</h3><ul class="tags"><li>Photoshop</li><li>Illustrator</li><li>Krita</li><li>Canva</li><li>Figma</li><li>Photographie</li></ul></div>
+      <div><h3>Développement</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>GitHub</li><li>Docker</li></ul></div>
     </div>
-
-    <div class="about-container">
-
-        <section class="about-section elegant-section">
-            
-            
-            <div class="elegant-text-block">
-                <h2 class="elegant-title">Mon <em>Objectif</em></h2>
-                <p class="elegant-desc">
-                    Passionnée par la création numérique, je m'intéresse autant au design qu'au code. Curieuse, motivée et appliquée, j'aime apprendre continuellement et concevoir des projets soignés.
-                </p>
-            </div>
-        </section>
-
-        <section class="about-section elegant-section">
-            
-            
-            <div class="elegant-text-block">
-                <h2 class="elegant-title">Mes <em>Outils</em></h2>
-                
-                <div class="tools-minimal-container">
-                    <div class="tools-minimal-group">
-                        <h4>Design & Image</h4>
-                        <div class="project-tags centered-tags">
-                            <span class="project-tag">Photoshop</span>
-                            <span class="project-tag">Illustrator</span>
-                            <span class="project-tag">Krita</span>
-                            <span class="project-tag">Canva</span>
-                            <span class="project-tag">Photographie</span>
-                            <span class="project-tag">Figma</span>
-                        </div>
-                    </div>
-
-                    <div class="tools-minimal-group">
-                        <h4>Développement</h4>
-                        <div class="project-tags centered-tags">
-                            <span class="project-tag">HTML</span>
-                            <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">GitHub</span>
-                            <span class="project-tag">Docker</span>
-                            <span class="project-tag">SQL</span>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="about-section">
-            <div class="about-section-header" style="justify-content: center; text-align: center; flex-direction: column; gap: 0.5rem; margin-bottom: 3.5rem; border-bottom: none;">
-                
-                <h2 style="font-family: 'Montserrat', sans-serif; font-size: clamp(1.8rem, 4vw, 2.2rem); font-weight: 600; color: var(--texte); margin: 0;">Mon <em style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; color: var(--accent);">Parcours</em></h2>
-            </div>
-
-            <div class="timeline-centered">
-                <div class="card timeline-card">
-                    <span class="timeline-date-tag">2025 — 2028</span>
-                    <h3 class="card-title" style="font-size: 1.8rem;">BUT Métiers du multimédia et de l'internet</h3>
-                    <p class="card-desc">IUT de Troyes</p>
-                </div>
-
-                <div class="card timeline-card">
-                    <span class="timeline-date-tag">2024 — 2025</span>
-                    <h3 class="card-title" style="font-size: 1.8rem;">BUT Génie Mécanique et Productique</h3>
-                    <p class="card-desc">IUT de Troyes</p>
-                </div>
-
-                <div class="card timeline-card">
-                    <span class="timeline-date-tag">2022 — 2024</span>
-                    <h3 class="card-title" style="font-size: 1.8rem;">Baccalauréat STI2D</h3>
-                    <p class="card-desc">Spécialité Innovation Technologique<br>Lycée Irène et Frédéric Joliot-Curie</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="about-section elegant-section">
-            
-            
-            <div class="elegant-text-block">
-                <h2 class="elegant-title">Mon <em> CV </em></h2>
-                <p class="elegant-desc">
-                    Retrouvez le détail complet de mes formations et de mes expériences professionnelles en téléchargeant mon profil au format PDF.
-                </p>
-                
-                <div class="cv-actions" style="margin-top: 2rem;">
-                    <a href="pdf/Cv.pdf" target="_blank" class="btn-cv">Consulter</a>
-                    <a href="pdf/Cv.pdf" download="Mon_CV.pdf" class="btn-cv outline">Télécharger</a>
-                </div>
-            </div>
-        </section>
-
-    </div> <div class="cursor-glow"></div>
-    <div class="custom-cursor-dot"></div>
-    <div class="custom-cursor-ring"></div>
-
-    <div class="page-overlay"></div>
-
-    <script src="script.js"></script>
-
+    <div class="glass panel cv"><h2>CV</h2><p>Le détail de mes formations et expériences, en PDF.</p>
+      <div class="actions"><a class="btn btn-sm" href="pdf/Cv.pdf" target="_blank" rel="noopener">Consulter</a><a class="btn btn-sm btn-ghost" href="pdf/Cv.pdf" download="CV_Laureen_Dolon.pdf">Télécharger</a></div>
+    </div>
+  </section>
+  <section class="path" aria-labelledby="parcours"><h2 id="parcours">Parcours</h2>
+    <ol class="timeline">
+      <li class="glass"><time>2025 – 2028</time><h3>BUT Métiers du multimédia et de l'internet</h3><p>IUT de Troyes</p></li>
+      <li class="glass"><time>2024 – 2025</time><h3>BUT Génie mécanique et productique</h3><p>IUT de Troyes</p></li>
+      <li class="glass"><time>2022 – 2024</time><h3>Baccalauréat STI2D</h3><p>Innovation technologique, lycée Irène et Frédéric Joliot-Curie</p></li>
+    </ol></section>
+</main>
+<footer class="foot"><p>© 2026 Laureen Dolon · BUT MMI, IUT de Troyes</p></footer>
+<script src="script.js" defer></script>
 </body>
 </html>
