@@ -1,237 +1,1361 @@
-/* ───────── Portfolio v2 — Frutiger Aero : ciel, brillance, verre lumineux ───────── */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --papier:#EEF6FF; --brume:#D6E8FF; --ciel:#8FC4FF; --cyan:#5CD0FF;
-  --cobalt:#1636D4; --nuit:#0A1850; --encre:#34478F;
-  --titre:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
-  --corps:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --flou:blur(16px) saturate(1.8);
-  --gel:linear-gradient(180deg,#9be9ff 0%,#3f7bff 46%,#1636D4 54%,#0f2aa8 100%);
-  --reflet:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(92,208,255,.35),inset 0 0 0 1px rgba(255,255,255,.35),
-  0 18px 40px -16px rgba(10,24,80,.45),0 2px 0 rgba(255,255,255,.6);
-  --gap:clamp(1rem,3vw,1.75rem);
+/* ───────── Portfolio v2 — Windows 7 Aero : ciel, brillance, verre lumineux ───────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{min-height:100svh;color:var(--nuit);font:400 1rem/1.6 var(--corps);overflow-x:hidden;
-  background:linear-gradient(180deg,#4aa8ff 0%,#9bd2ff 22%,#e6f4ff 55%,#cfe4ff 100%) fixed;
-  -webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-ul,ol{list-style:none}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:.5rem}
-::selection{background:var(--cobalt);color:#fff}
+
+:root {
+  --papier: #EEF6FF;
+  --brume: #D6E8FF;
+  --ciel: #8FC4FF;
+  --cyan: #5CD0FF;
+  --cobalt: #2a699c;
+  --nuit: #0A1850;
+  --encre: #34478F;
+  --titre: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --corps: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --flou: blur(18px) saturate(1.9);
+  --gel: linear-gradient(180deg, #88dbff 0%, #2c5f77 48%, #2a699c 52%, #2a699c 88%, #6be2ff 100%);
+  --reflet:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+          0 16px 34px -14px rgba(10, 24, 80, 0.45),
+          0 0 20px rgba(92, 208, 255, 0.25);
+  --aero-verre: linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0.62) 0%,
+          rgba(255, 255, 255, 0.18) 28%,
+          rgba(255, 255, 255, 0.5) 36%,
+          rgba(143, 196, 255, 0.28) 55%,
+          rgba(255, 255, 255, 0.42) 75%,
+          rgba(92, 208, 255, 0.32) 100%
+  );
+  --gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100svh;
+  color: var(--nuit);
+  font: 400 1rem/1.6 var(--corps);
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #4aa8ff 0%, #9bd2ff 22%, #e6f4ff 55%, #cfe4ff 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: #fff;
+}
 
 /* ── Ciel : rayons de lumière, horizon et bulles ── */
-.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
   background:
-          conic-gradient(from 200deg at 12% -10%,transparent 0 8%,rgba(255,255,255,.35) 10% 12%,transparent 14% 20%,rgba(255,255,255,.28) 22% 25%,transparent 27% 100%),
-          radial-gradient(40rem 22rem at 50% 108%,rgba(255,255,255,.85),transparent 70%),
-          radial-gradient(34rem 34rem at 92% 24%,rgba(92,208,255,.55),transparent 62%),
-          radial-gradient(38rem 38rem at 4% 70%,rgba(22,54,212,.22),transparent 62%)}
-.sky i{position:absolute;border-radius:50%;
-  background:radial-gradient(circle at 50% 120%,rgba(92,208,255,.55),transparent 55%),
-  radial-gradient(circle at 50% 50%,rgba(255,255,255,.06) 55%,rgba(255,255,255,.5) 100%);
-  border:1px solid rgba(255,255,255,.75);
-  box-shadow:inset 0 -6px 14px rgba(92,208,255,.4),inset 0 0 18px rgba(255,255,255,.5),0 10px 24px -12px rgba(10,24,80,.4);
-  animation:flotte 10s ease-in-out infinite alternate;
-  translate:0 calc(var(--y,0) * var(--p) * -1px)}
-.sky i::after{content:'';position:absolute;top:9%;left:20%;width:42%;height:24%;border-radius:50%;
-  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(-24deg)}
-.sky i:nth-child(1){--p:.05;width:8rem;height:8rem;left:5%;top:20%}
-.sky i:nth-child(2){--p:.12;width:3.4rem;height:3.4rem;left:80%;top:10%;animation-delay:-3s}
-.sky i:nth-child(3){--p:.08;width:6rem;height:6rem;left:86%;top:56%;animation-delay:-5s}
-.sky i:nth-child(4){--p:.15;width:2.4rem;height:2.4rem;left:16%;top:74%;animation-delay:-2s}
-.sky i:nth-child(5){--p:.06;width:10rem;height:10rem;left:46%;top:84%;animation-delay:-7s}
-@keyframes flotte{to{transform:translateY(-1.4rem)}}
-
-/* ── Verre brillant : reflet « gloss » en haut, lueur turquoise en bas ── */
-.glass{
-  isolation:isolate;
-  background-color:rgba(255,255,255,.26);
-  background-image:linear-gradient(180deg,rgba(255,255,255,.1),rgba(92,208,255,.18));
-  border:1px solid rgba(255,255,255,.85);
-  -webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);
-  box-shadow:var(--reflet);
+          conic-gradient(
+                  from 200deg at 12% -10%,
+                  transparent 0 8%,
+                  rgba(255, 255, 255, 0.35) 10% 12%,
+                  transparent 14% 20%,
+                  rgba(255, 255, 255, 0.28) 22% 25%,
+                  transparent 27% 100%
+          ),
+          radial-gradient(40rem 22rem at 50% 108%, rgba(255, 255, 255, 0.85), transparent 70%),
+          radial-gradient(34rem 34rem at 92% 24%, rgba(92, 208, 255, 0.55), transparent 62%),
+          radial-gradient(38rem 38rem at 4% 70%, rgba(22, 54, 212, 0.22), transparent 62%);
 }
-.glass::before{content:'';position:absolute;z-index:-1;pointer-events:none;
-  inset:0 0 48% 0;border-radius:inherit;border-bottom-left-radius:60% 40%;border-bottom-right-radius:60% 40%;
-  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.14))}
-.tile,.win,.poster,.panel,.timeline li,.band{position:relative}
 
-/* ── Navigation : barre de verre clair, onglet actif en gel ── */
-.nav{position:fixed;top:.75rem;left:.75rem;right:.75rem;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  padding:.35rem .5rem;border-radius:999px;color:var(--nuit);background-color:rgba(255,255,255,.4)}
-.nav-logo{display:grid;place-items:center;flex:none;border-radius:50%;
-  background:radial-gradient(circle at 35% 25%,#fff,rgba(92,208,255,.5));box-shadow:inset 0 0 0 1px #fff,0 3px 8px -2px rgba(10,24,80,.35)}
-.nav-logo img{border-radius:50%}
-.nav ul{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none}
-.nav a:not(.nav-logo){display:block;padding:.45rem .75rem;border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap;transition:background .2s,box-shadow .2s}
-.nav a:not(.nav-logo):hover{background:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 #fff}
-.nav a[aria-current]{color:#fff;text-shadow:0 1px 2px rgba(10,24,80,.5);background:var(--gel);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 10px -3px rgba(22,54,212,.7)}
+.sky i {
+  position: absolute;
+  bottom: -12rem;
+  border-radius: 50%;
+  background:
+          radial-gradient(circle at 50% 120%, rgba(92, 208, 255, 0.55), transparent 55%),
+          radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.5) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+          inset 0 -6px 14px rgba(92, 208, 255, 0.4),
+          inset 0 0 18px rgba(255, 255, 255, 0.5),
+          0 10px 24px -12px rgba(10, 24, 80, 0.4);
+  animation: flotte var(--duree, 18s) linear infinite;
+  translate: 0 calc(var(--y, 0) * var(--p) * -1px);
+  will-change: transform, opacity;
+}
 
-/* Bouton musique : bulle de verre, devient gel bleu quand le son est actif */
-.son{flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid #fff;cursor:pointer;color:var(--cobalt);
-  background:radial-gradient(circle at 35% 25%,#fff,rgba(92,208,255,.5));
-  box-shadow:inset 0 -2px 5px rgba(92,208,255,.5),0 3px 8px -2px rgba(10,24,80,.35);transition:transform .2s,background .2s}
-.son:hover{transform:scale(1.08)}
-.son[hidden]{display:none}
-.son[aria-pressed="true"]{color:#fff;background:var(--gel);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 10px -3px rgba(22,54,212,.7)}
-.son[aria-pressed="true"] .barre,.son[aria-pressed="false"] .ondes{display:none}
+.sky i::after {
+  content: '';
+  position: absolute;
+  top: 9%;
+  left: 20%;
+  width: 42%;
+  height: 24%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  transform: rotate(-24deg);
+}
 
-/* Lecteur Spotify / YouTube : panneau en verre sous la nav */
-.lecteur{position:fixed;z-index:60;top:4.6rem;right:.75rem;width:min(calc(100vw - 1.5rem),24rem);padding:.5rem;border-radius:1.6rem;
-  background-color:rgba(238,246,255,.7)}
-.lecteur iframe{display:block;width:100%;min-height:152px;border:0;border-radius:1.1rem}
-@media (min-width:768px){.lecteur{right:1.5rem;top:5rem}}
+.sky i:nth-child(1) {
+  --p: 0.05;
+  --duree: 22s;
+  width: 8rem;
+  height: 8rem;
+  left: 5%;
+  animation-delay: -6s;
+}
 
-main{width:min(1200px,100%);margin:0 auto;padding:6rem 1rem 2rem}
+.sky i:nth-child(2) {
+  --p: 0.12;
+  --duree: 15s;
+  width: 3.4rem;
+  height: 3.4rem;
+  left: 80%;
+  animation-delay: -11s;
+}
+
+.sky i:nth-child(3) {
+  --p: 0.08;
+  --duree: 19s;
+  width: 6rem;
+  height: 6rem;
+  left: 86%;
+  animation-delay: -4s;
+}
+
+.sky i:nth-child(4) {
+  --p: 0.15;
+  --duree: 13s;
+  width: 2.4rem;
+  height: 2.4rem;
+  left: 16%;
+  animation-delay: -8s;
+}
+
+.sky i:nth-child(5) {
+  --p: 0.06;
+  --duree: 25s;
+  width: 10rem;
+  height: 10rem;
+  left: 46%;
+  animation-delay: -15s;
+}
+
+.sky i:nth-child(6) {
+  --p: 0.18;
+  --duree: 12s;
+  width: 1.8rem;
+  height: 1.8rem;
+  left: 28%;
+  animation-delay: -2s;
+}
+
+.sky i:nth-child(7) {
+  --p: 0.09;
+  --duree: 20s;
+  width: 5.2rem;
+  height: 5.2rem;
+  left: 64%;
+  animation-delay: -14s;
+}
+
+.sky i:nth-child(8) {
+  --p: 0.14;
+  --duree: 14s;
+  width: 2.8rem;
+  height: 2.8rem;
+  left: 93%;
+  animation-delay: -9s;
+}
+
+.sky i:nth-child(9) {
+  --p: 0.07;
+  --duree: 23s;
+  width: 7.2rem;
+  height: 7.2rem;
+  left: 35%;
+  animation-delay: -18s;
+}
+
+.sky i:nth-child(10) {
+  --p: 0.16;
+  --duree: 11s;
+  width: 2rem;
+  height: 2rem;
+  left: 72%;
+  animation-delay: -5s;
+}
+
+.sky i:nth-child(11) {
+  --p: 0.11;
+  --duree: 17s;
+  width: 4.2rem;
+  height: 4.2rem;
+  left: 11%;
+  animation-delay: -13s;
+}
+
+.sky i:nth-child(12) {
+  --p: 0.19;
+  --duree: 13.5s;
+  width: 2.2rem;
+  height: 2.2rem;
+  left: 55%;
+  animation-delay: -3s;
+}
+
+@keyframes flotte {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(calc(-60svh - 6rem)) translateX(1.2rem);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(-120svh - 14rem)) translateX(-0.8rem);
+    opacity: 0;
+  }
+}
+
+/* ── Verre brillant Windows 7 Aero : reflets diagonaux et double filet ── */
+.glass {
+  isolation: isolate;
+  background-color: rgba(235, 246, 255, 0.45);
+  background-image: var(--aero-verre);
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+  box-shadow: var(--reflet);
+}
+
+.glass::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 50% 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.06));
+}
+
+.tile,
+.win,
+.poster,
+.panel,
+.timeline li,
+.band {
+  position: relative;
+}
+
+/* ── Navigation : barre des tâches / Superbar Windows 7 Aero ── */
+.nav {
+  position: fixed;
+  top: 0.75rem;
+  z-index: 50;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.55rem;
+  color: var(--nuit);
+  background-color: rgba(230, 244, 255, 0.52);
+  background-image: var(--aero-verre);
+  border: 1px solid rgba(10, 24, 80, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.88),
+  0 12px 28px -10px rgba(10, 24, 80, 0.5),
+  0 0 18px rgba(92, 208, 255, 0.32);
+
+
+
+}
+
+/* Orbe « Démarrer » Windows 7 */
+.nav-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.nav-logo:hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 4px 12px -2px rgba(22, 54, 212, 0.55),
+          0 0 16px rgba(92, 208, 255, 0.85);
+}
+
+.nav-logo img {
+  border-radius: 50%;
+}
+
+.nav ul {
+  display: flex;
+  gap: 0.28rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* Boutons d'applications de la barre des tâches Windows 7 */
+.nav a:not(.nav-logo) {
+  position: relative;
+  display: block;
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.3rem;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.nav a:not(.nav-logo):hover {
+  background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.85) 0%,
+          rgba(226, 242, 255, 0.65) 48%,
+          rgba(186, 224, 255, 0.6) 52%,
+          rgba(220, 242, 255, 0.8) 100%
+  );
+  border-color: rgba(10, 24, 80, 0.35);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+          0 2px 8px -2px rgba(10, 24, 80, 0.25),
+          0 0 12px rgba(92, 208, 255, 0.5);
+}
+
+.nav a[aria-current] {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(10, 24, 80, 0.75);
+  background: var(--gel);
+  border-color: rgba(10, 24, 80, 0.55);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+          0 3px 10px -3px rgba(10, 24, 80, 0.55),
+          0 0 12px rgba(92, 208, 255, 0.5);
+}
+
+/* Bouton musique : contrôle de la zone de notification Windows 7 */
+.son {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  cursor: pointer;
+  color: var(--cobalt);
+  background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #e6f2ff 48%,
+          #cce3ff 52%,
+          #e3f1ff 100%
+  );
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+          0 2px 6px -2px rgba(10, 24, 80, 0.35);
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.son:hover {
+  transform: translateY(-1px);
+  border-color: rgba(22, 54, 212, 0.55);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 0 12px rgba(92, 208, 255, 0.65);
+}
+
+.son[hidden] {
+  display: none;
+}
+
+.son[aria-pressed="true"] {
+  color: #fff;
+  background: var(--gel);
+  border-color: rgba(10, 24, 80, 0.55);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+          0 3px 10px -3px rgba(22, 54, 212, 0.65),
+          0 0 12px rgba(92, 208, 255, 0.55);
+}
+
+.son[aria-pressed="true"] .barre,
+.son[aria-pressed="false"] .ondes {
+  display: none;
+}
+
+/* Lecteur Spotify / YouTube : panneau en verre Windows 7 sous la nav */
+.lecteur {
+  position: fixed;
+  z-index: 60;
+  top: 4.5rem;
+  right: 0.75rem;
+  width: min(calc(100vw - 1.5rem), 24rem);
+  padding: 0.45rem;
+  border-radius: 0.55rem;
+  background-color: rgba(238, 246, 255, 0.78);
+}
+
+.lecteur iframe {
+  display: block;
+  width: 100%;
+  min-height: 152px;
+  border: 1px solid rgba(10, 24, 80, 0.3);
+  border-radius: 0.3rem;
+}
+
+@media (min-width: 768px) {
+  .lecteur {
+    right: 1.5rem;
+    top: 4.9rem;
+  }
+}
+
+main {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 6rem 1rem 2rem;
+}
 
 /* ── Typographie : titres « gravés » dans le verre ── */
-h1,h2,h3{font-family:var(--titre);font-weight:800;line-height:.95;text-wrap:balance}
-h1{font-size:clamp(3.6rem,14vw,8.5rem);color:var(--cobalt);letter-spacing:-.005em;
-  text-shadow:0 2px 0 rgba(255,255,255,.9),0 10px 28px rgba(22,54,212,.35)}
-h2{font-size:clamp(1.9rem,5vw,2.8rem);text-shadow:0 1px 0 rgba(255,255,255,.8)}
-h3{font-size:1.5rem}
-.lead,.page-title p{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--nuit);max-width:38rem;margin-top:1rem;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+h1,
+h2,
+h3 {
+  font-family: var(--titre);
+  font-weight: 800;
+  line-height: 0.95;
+  text-wrap: balance;
+}
 
-/* ── Boutons : gel avec reflet en demi-lune ── */
-.btn{position:relative;display:inline-block;padding:.8rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:600;color:#fff;overflow:hidden;
-  background:var(--gel);border:1px solid rgba(255,255,255,.85);
-  box-shadow:inset 0 -3px 8px rgba(92,208,255,.6),0 12px 22px -8px rgba(22,54,212,.85),0 0 0 3px rgba(255,255,255,.25);
-  text-shadow:0 1px 2px rgba(10,24,80,.55);transition:transform .2s,box-shadow .2s}
-.btn::before{content:'';position:absolute;inset:2px 6% 50% 6%;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.1))}
-.btn:hover{transform:translateY(-2px);box-shadow:inset 0 -3px 8px rgba(92,208,255,.8),0 16px 28px -8px rgba(22,54,212,.9),0 0 0 4px rgba(92,208,255,.45)}
-.btn-ghost{color:var(--nuit);text-shadow:0 1px 0 #fff;background:rgba(255,255,255,.55);
-  box-shadow:inset 0 -3px 8px rgba(92,208,255,.35),0 10px 20px -10px rgba(10,24,80,.45),0 0 0 3px rgba(255,255,255,.3)}
-.btn-sm{padding:.55rem 1.15rem;font-size:.9rem}
-.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.75rem}
+h1 {
+  font-size: clamp(3.6rem, 14vw, 8.5rem);
+  color: var(--cobalt);
+  letter-spacing: -0.005em;
+  text-shadow:
+          0 2px 0 rgba(255, 255, 255, 0.9),
+          0 10px 28px rgba(22, 54, 212, 0.35);
+}
 
-.pill{display:inline-block;padding:.3rem 1rem;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--cobalt);margin-bottom:1.25rem;
-  background:linear-gradient(180deg,#fff,rgba(214,232,255,.7));border:1px solid #fff;box-shadow:0 4px 12px -4px rgba(10,24,80,.35),inset 0 -2px 4px rgba(92,208,255,.35)}
+h2 {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+.lead,
+.page-title p {
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  color: var(--nuit);
+  max-width: 38rem;
+  margin-top: 1rem;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ── Boutons & Badges : style Windows 7 Aero (coupe franche à mi-hauteur + lueur cyan) ── */
+.btn {
+  position: relative;
+  display: inline-block;
+  padding: 0.65rem 1.45rem;
+  border-radius: 0.32rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  background: var(--gel);
+  border: 1px solid rgba(10, 24, 80, 0.55);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+          0 4px 12px -4px rgba(10, 24, 80, 0.55),
+          0 0 10px rgba(92, 208, 255, 0.35);
+  text-shadow: 0 1px 2px rgba(10, 24, 80, 0.75);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 50% 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08));
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+          0 6px 16px -4px rgba(22, 54, 212, 0.65),
+          0 0 16px rgba(92, 208, 255, 0.75);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+}
+
+.btn-ghost {
+  color: var(--nuit);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #e6f2ff 48%,
+          #cce3ff 52%,
+          #e3f1ff 100%
+  );
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+          0 3px 10px -4px rgba(10, 24, 80, 0.35);
+}
+
+.btn-ghost:hover {
+  background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #d8ecff 48%,
+          #b5daff 52%,
+          #d6ecff 100%
+  );
+  border-color: rgba(22, 54, 212, 0.55);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 0 12px rgba(92, 208, 255, 0.6);
+}
+
+.btn-sm {
+  padding: 0.42rem 1rem;
+  font-size: 0.88rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.28rem 0.85rem;
+  border-radius: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cobalt);
+  margin-bottom: 1.25rem;
+  text-shadow: 0 1px 0 #fff;
+  background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #e8f4ff 48%,
+          #cde5ff 52%,
+          #e6f3ff 100%
+  );
+  border: 1px solid rgba(10, 24, 80, 0.3);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+          0 2px 6px -2px rgba(10, 24, 80, 0.25);
+}
 
 /* ── Accueil ── */
-.hero{display:grid;gap:2.5rem;align-items:center;min-height:calc(100svh - 8rem);align-content:center}
-.orb{position:relative;width:min(72vw,23rem);aspect-ratio:1;justify-self:center;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 115%,rgba(92,208,255,.9),transparent 55%),
-  radial-gradient(circle at 50% 50%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.65) 100%);
-  border:1px solid #fff;
-  box-shadow:inset 0 -14px 40px rgba(92,208,255,.6),inset 0 0 50px rgba(255,255,255,.6),0 40px 70px -24px rgba(10,24,80,.6);
-  animation:flotte 6s ease-in-out infinite alternate}
-.orb img{width:82%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 14px 28px -10px rgba(10,24,80,.55)}
-.orb::before{content:'';position:absolute;inset:-7%;border-radius:50%;border:1px solid rgba(255,255,255,.7);opacity:.7}
-.orb::after{content:'';position:absolute;top:3%;left:16%;width:48%;height:18%;border-radius:50%;transform:rotate(-16deg);pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0))}
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  min-height: calc(100svh - 8rem);
+  align-content: center;
+}
 
-.band{border-radius:999px;padding:.9rem 1.25rem;margin-block:1rem var(--gap)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-.chips li,.tags li{padding:.25rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--cobalt);
-  background:linear-gradient(180deg,#fff,rgba(214,232,255,.75));border:1px solid #fff;
-  box-shadow:inset 0 -2px 4px rgba(92,208,255,.35),0 3px 8px -3px rgba(10,24,80,.35)}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.orb {
+  position: relative;
+  width: min(72vw, 23rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+          radial-gradient(circle at 50% 115%, rgba(92, 208, 255, 0.9), transparent 55%),
+          radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.65) 100%);
+  border: 1px solid #fff;
+  box-shadow:
+          inset 0 -14px 40px rgba(92, 208, 255, 0.6),
+          inset 0 0 50px rgba(255, 255, 255, 0.6),
+          0 40px 70px -24px rgba(10, 24, 80, 0.6);
+  animation: orb-flotte 6s ease-in-out infinite alternate;
+}
 
-.bento{display:grid;gap:var(--gap)}
-.tile{display:flex;flex-direction:column;gap:.6rem;padding:1.6rem;border-radius:2.2rem;text-decoration:none;transition:transform .25s,box-shadow .25s}
-.tile:hover{transform:translateY(-5px);box-shadow:var(--reflet),0 0 0 4px rgba(92,208,255,.4)}
-.tile p{color:var(--encre)}
-.tile-big{padding:0;overflow:hidden}
-.tile-big img{aspect-ratio:16/9;object-fit:cover;width:100%}
-.tile-big div{padding:1.25rem 1.6rem 1.6rem;position:relative;z-index:1}
+@keyframes orb-flotte {
+  to {
+    transform: translateY(-1.4rem);
+  }
+}
 
-.page-title{margin-bottom:2.25rem}
-.page-title h1{font-size:clamp(3.2rem,12vw,7rem)}
+/* ── Avatar : cadre de session / menu Démarrer Windows 7 Aero ── */
+.orb {
+  position: relative;
+  width: min(72vw, 21rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  padding: 0.65rem;
+  border-radius: 0.55rem;
+  display: grid;
+  place-items: center;
+  background-color: rgba(235, 246, 255, 0.52);
+  background-image: var(--aero-verre);
+  border: 1px solid rgba(10, 24, 80, 0.45);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+          0 20px 42px -14px rgba(10, 24, 80, 0.55),
+          0 0 28px rgba(92, 208, 255, 0.45);
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
 
-/* ── Projets : fenêtres Aero ── */
-.win-grid{display:grid;gap:var(--gap)}
-.win{border-radius:1.6rem;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
-.win:hover{transform:translateY(-4px)}
-.win-bar{display:flex;gap:.4rem;padding:.55rem .9rem;border-bottom:1px solid rgba(255,255,255,.8);
-  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(143,196,255,.45))}
-.win-bar b{width:.75rem;height:.75rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 55%,var(--cobalt));box-shadow:0 0 0 1px rgba(10,24,80,.25)}
-.win-bar b:first-child{background:radial-gradient(circle at 35% 30%,#fff,#ff8f8f 55%,#d12a2a)}
-.win img{aspect-ratio:3/2;object-fit:cover;width:100%;border-bottom:1px solid rgba(255,255,255,.8)}
-.win-body{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;padding:1.25rem 1.5rem 1.5rem;flex:1;position:relative;z-index:1}
-.win-body p{color:var(--encre);flex:1}
+.orb:hover {
+  transform: translateY(-4px);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 24px 48px -12px rgba(10, 24, 80, 0.6),
+          0 0 34px rgba(92, 208, 255, 0.7);
+}
 
-/* ── Créations ── */
-.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),20rem));gap:var(--gap);justify-content:center}
-.poster{width:100%;display:block;padding:.65rem;border-radius:1.8rem;cursor:zoom-in;font:inherit;color:inherit;text-align:left;transition:transform .25s}
-.poster:hover{transform:translateY(-5px) rotate(-.8deg)}
-.poster img{border-radius:1.2rem;aspect-ratio:3/4;object-fit:cover;width:100%;box-shadow:0 8px 20px -8px rgba(10,24,80,.5)}
-.poster span{display:block;padding:.75rem .5rem .25rem;font-weight:600;position:relative;z-index:1}
-.poster small{display:block;font-weight:400;color:var(--encre)}
-dialog{margin:auto;border-radius:1.9rem;padding:.8rem;max-width:min(92vw,34rem);max-height:92svh;overflow:auto;color:var(--nuit);background-color:rgba(238,246,255,.85)}
-dialog::backdrop{background:rgba(10,24,80,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-dialog img{border-radius:1.3rem;max-height:76svh;margin:0 auto;width:auto}
-dialog p{text-align:center;font-weight:600;padding:.6rem 0 .2rem}
-.close{position:absolute;top:1rem;right:1rem;z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid #fff;cursor:pointer;color:#fff;font-size:1rem;
-  background:var(--gel);box-shadow:inset 0 -2px 6px rgba(92,208,255,.6),0 4px 10px -3px rgba(10,24,80,.5)}
+.orb img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(10, 24, 80, 0.4);
+  box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
 
-/* ── À propos ── */
-.about-grid{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
-.panel{border-radius:2.2rem;padding:1.6rem;display:grid;gap:1.25rem;align-content:start}
-.panel>*{position:relative;z-index:1}
-.panel h3{margin-bottom:.6rem}
-.cv p{color:var(--encre)}
-.cv .actions{margin-top:.25rem}
-.path h2{margin:2.25rem 0 1rem}
-.timeline{display:grid;gap:var(--gap)}
-.timeline li{border-radius:1.9rem;padding:1.3rem 1.6rem;overflow:hidden}
-.timeline li>*{position:relative;z-index:1}
-.timeline li::after{content:'';position:absolute;right:1.1rem;top:1.1rem;width:1.1rem;height:1.1rem;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 55%,var(--cobalt));box-shadow:0 0 0 4px rgba(255,255,255,.5)}
-.timeline time{display:inline-block;margin-bottom:.5rem;padding:.2rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;color:#fff;
-  background:var(--gel);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(10,24,80,.5)}
-.timeline p{color:var(--encre)}
+/* Fin reflet vitré en diagonale sur la photo */
+.orb::before {
+  content: '';
+  position: absolute;
+  inset: 0.65rem;
+  border-radius: 0.3rem;
+  pointer-events: none;
+  background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.32) 0%,
+          rgba(255, 255, 255, 0.06) 45%,
+          transparent 46%
+  );
+  z-index: 1;
+}
 
-.foot{padding:2rem 1rem 2.5rem;text-align:center;font-size:.9rem;color:var(--nuit);text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.orb::after {
+  display: none;
+}
 
-main:focus{outline:none}
+.band {
+  border-radius: 0.55rem;
+  padding: 0.85rem 1.25rem;
+  margin-block: 1rem var(--gap);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+}
+
+.chips li,
+.tags li {
+  padding: 0.22rem 0.68rem;
+  border-radius: 0.28rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cobalt);
+  text-shadow: 0 1px 0 #fff;
+  background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #e6f2ff 48%,
+          #c9e2ff 52%,
+          #e2f0ff 100%
+  );
+  border: 1px solid rgba(10, 24, 80, 0.3);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+          0 1px 3px rgba(10, 24, 80, 0.18);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+/* Tuiles Bento de l'accueil façon tuiles / panneaux Windows 7 Aero */
+.bento {
+  display: grid;
+  gap: var(--gap);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: 0.55rem;
+  text-decoration: none;
+  background-color: rgba(240, 248, 255, 0.68);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(22, 54, 212, 0.55);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 18px 36px -12px rgba(10, 24, 80, 0.5),
+          0 0 24px rgba(92, 208, 255, 0.65);
+}
+
+.tile p {
+  color: var(--encre);
+}
+
+.tile-big {
+  padding: 0.4rem;
+  overflow: hidden;
+  background: var(--aero-verre);
+}
+
+.tile-big::before {
+  display: none;
+}
+
+.tile-big img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  width: 100%;
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-bottom: 0;
+  border-radius: 0.3rem 0.3rem 0 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.tile-big div {
+  padding: 1.25rem 1.4rem 1.4rem;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, rgba(244, 250, 255, 0.94), rgba(226, 241, 255, 0.9));
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 0 0 0.3rem 0.3rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.page-title {
+  margin-bottom: 2.25rem;
+}
+
+.page-title h1 {
+  font-size: clamp(3.2rem, 12vw, 7rem);
+}
+
+/* ── Projets : fenêtres Windows 7 Aero Glass ── */
+.win-grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+.win {
+  position: relative;
+  border-radius: 0.55rem;
+  padding: 0 0.4rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--aero-verre);
+  border: 1px solid rgba(10, 24, 80, 0.45);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+          0 18px 36px -14px rgba(10, 24, 80, 0.55),
+          0 0 24px rgba(92, 208, 255, 0.35);
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.win.glass::before {
+  display: none;
+}
+
+.win:hover {
+  transform: translateY(-4px);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 22px 42px -12px rgba(10, 24, 80, 0.65),
+          0 0 28px rgba(92, 208, 255, 0.55);
+}
+
+.win-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 0 0.15rem 0.35rem;
+}
+
+.win-bar b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 1.15rem;
+  margin-top: -1px;
+  border: 1px solid rgba(10, 24, 80, 0.45);
+  border-top: 0;
+  color: #fff;
+  font-style: normal;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 4px rgba(10, 24, 80, 0.9), 0 1px 1px rgba(10, 24, 80, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.win-bar b:nth-child(1) {
+  width: 1.65rem;
+  border-bottom-left-radius: 0.3rem;
+  background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.75) 0%,
+          rgba(195, 226, 255, 0.45) 48%,
+          rgba(120, 175, 240, 0.55) 52%,
+          rgba(180, 225, 255, 0.65) 100%
+  );
+}
+
+.win-bar b:nth-child(1)::after {
+  content: '—';
+  transform: translateY(2px) scaleX(0.75);
+}
+
+.win-bar b:nth-child(2) {
+  width: 1.65rem;
+  border-left: 0;
+  background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.75) 0%,
+          rgba(195, 226, 255, 0.45) 48%,
+          rgba(120, 175, 240, 0.55) 52%,
+          rgba(180, 225, 255, 0.65) 100%
+  );
+}
+
+.win-bar b:nth-child(2)::after {
+  content: '□';
+  font-size: 0.8rem;
+}
+
+.win-bar b:nth-child(3) {
+  width: 2.65rem;
+  border-left: 0;
+  border-bottom-right-radius: 0.3rem;
+  background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.75) 0%,
+          rgba(195, 226, 255, 0.45) 48%,
+          rgba(120, 175, 240, 0.55) 52%,
+          rgba(180, 225, 255, 0.65) 100%
+  );
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+          0 0 8px rgb(138 175 210);
+}
+
+.win-bar b:nth-child(3)::after {
+  content: '✕';
+  font-size: 0.7rem;
+}
+
+.win img {
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  width: 100%;
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-bottom: 0;
+  border-radius: 0.25rem 0.25rem 0 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.win-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(244, 250, 255, 0.92), rgba(226, 241, 255, 0.88));
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 0 0 0.25rem 0.25rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.win-body p {
+  color: var(--encre);
+  flex: 1;
+}
+
+/* ── Créations : cadres Galerie Windows 7 Aero ── */
+.posters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 20rem));
+  gap: var(--gap);
+  justify-content: center;
+}
+
+.poster {
+  width: 100%;
+  display: block;
+  padding: 0.45rem;
+  border-radius: 0.55rem;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--aero-verre);
+  border: 1px solid rgba(10, 24, 80, 0.4);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+          0 14px 28px -12px rgba(10, 24, 80, 0.45);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.poster.glass::before {
+  display: none;
+}
+
+.poster:hover {
+  transform: translateY(-4px);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 20px 36px -10px rgba(10, 24, 80, 0.55),
+          0 0 24px rgba(92, 208, 255, 0.55);
+}
+
+.poster img {
+  border-radius: 0.28rem 0.28rem 0 0;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  width: 100%;
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-bottom: 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.poster span {
+  display: block;
+  padding: 0.7rem 0.85rem 0.65rem;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(244, 250, 255, 0.94), rgba(226, 241, 255, 0.9));
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 0 0 0.28rem 0.28rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.poster small {
+  display: block;
+  font-weight: 400;
+  color: var(--encre);
+  margin-top: 0.1rem;
+}
+
+dialog {
+  margin: auto;
+  border-radius: 0.55rem;
+  padding: 0.55rem;
+  max-width: min(92vw, 34rem);
+  max-height: 92svh;
+  overflow: auto;
+  color: var(--nuit);
+  background: var(--aero-verre);
+  background-color: rgba(238, 246, 255, 0.82);
+  border: 1px solid rgba(10, 24, 80, 0.45);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+          0 24px 48px -12px rgba(10, 24, 80, 0.65);
+}
+
+dialog.glass::before {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgba(10, 24, 80, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+dialog img {
+  border-radius: 0.28rem 0.28rem 0 0;
+  max-height: 76svh;
+  margin: 0 auto;
+  width: auto;
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-bottom: 0;
+}
+
+dialog p {
+  text-align: center;
+  font-weight: 600;
+  padding: 0.65rem 0.5rem;
+  background: linear-gradient(180deg, rgba(244, 250, 255, 0.95), rgba(226, 241, 255, 0.92));
+  border: 1px solid rgba(10, 24, 80, 0.35);
+  border-top: 1px solid #fff;
+  border-radius: 0 0 0.28rem 0.28rem;
+}
+
+.close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  width: 2.5rem;
+  height: 1.55rem;
+  border-radius: 0 0.28rem 0 0.28rem;
+  border: 1px solid rgba(10, 24, 80, 0.45);
+  cursor: pointer;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: linear-gradient(180deg, #f9b3ab 0%, #e5685a 48%, #c92718 52%, #e65a49 100%);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+          0 2px 8px rgba(10, 24, 80, 0.45);
+  text-shadow: 0 1px 2px rgba(10, 24, 80, 0.8);
+}
+
+.close:hover {
+  filter: brightness(1.08);
+}
+
+/* ── À propos : panneaux et cartes Parcours Windows 7 Aero ── */
+.about-grid {
+  display: grid;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.panel {
+  border-radius: 0.55rem;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  background-color: rgba(240, 248, 255, 0.7);
+}
+
+.panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.panel h3 {
+  margin-bottom: 0.6rem;
+}
+
+.cv p {
+  color: var(--encre);
+}
+
+.cv .actions {
+  margin-top: 0.25rem;
+}
+
+.path h2 {
+  margin: 2.25rem 0 1rem;
+}
+
+.timeline {
+  display: grid;
+  gap: var(--gap);
+}
+
+.timeline li {
+  border-radius: 0.55rem;
+  padding: 1.3rem 1.5rem;
+  overflow: hidden;
+  background-color: rgba(240, 248, 255, 0.7);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.timeline li:hover {
+  transform: translateY(-3px);
+  box-shadow:
+          inset 0 0 0 1px #fff,
+          0 18px 34px -12px rgba(10, 24, 80, 0.5),
+          0 0 20px rgba(92, 208, 255, 0.5);
+}
+
+.timeline li > * {
+  position: relative;
+  z-index: 1;
+}
+
+.timeline li::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(180deg, #a6ecff 0%, #3b8dff 48%, #1438d6 52%, #5cd0ff 100%);
+  border: 1px solid rgba(10, 24, 80, 0.45);
+  box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+          0 0 8px rgba(92, 208, 255, 0.65);
+}
+
+.timeline time {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--gel);
+  border: 1px solid rgba(10, 24, 80, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 2px rgba(10, 24, 80, 0.65);
+}
+
+.timeline p {
+  color: var(--encre);
+}
+
+.foot {
+  padding: 2rem 1rem 2.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--nuit);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+main:focus {
+  outline: none;
+}
 
 /* ── Tablette et plus ── */
-@media (min-width:768px){
-  .nav{left:50%;right:auto;translate:-50% 0;width:max-content;gap:1.25rem;padding:.4rem .55rem .4rem .45rem}
-  .nav a:not(.nav-logo){padding:.5rem 1.05rem;font-size:.95rem}
-  main{padding:7rem 2rem 3rem}
-  .hero{grid-template-columns:1.2fr 1fr}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .tile-big{grid-row:span 2}
-  .tile{justify-content:flex-end}
-  .win-grid{grid-template-columns:repeat(2,1fr)}
-  .about-grid{grid-template-columns:2fr 1fr}
-  .panel{padding:2rem}
+@media (min-width: 768px) {
+  .nav {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    width: max-content;
+    gap: 1rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.42rem;
+  }
+
+  .nav a:not(.nav-logo) {
+    padding: 0.46rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  main {
+    padding: 7rem 2rem 3rem;
+  }
+
+  .hero {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tile-big {
+    grid-row: span 2;
+  }
+
+  .tile {
+    justify-content: flex-end;
+  }
+
+  .win-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .panel {
+    padding: 2rem;
+  }
 }
-@media (min-width:1100px){
-  .win-grid{grid-template-columns:repeat(3,1fr)}
-  .timeline{grid-template-columns:repeat(3,1fr)}
+
+@media (min-width: 1100px) {
+  .win-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ── Transition entre les pages ──
    Navigateurs récents : View Transitions (la nav reste en place, le contenu s'efface en flou puis remonte).
    Les autres : repli avec la classe .no-vt ajoutée par script.js. */
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  .nav{view-transition-name:nav}
-  :root{--vt-x:50vw;--vt-y:65vh}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .nav {
+    view-transition-name: nav;
+  }
+
+  :root {
+    --vt-x: 50vw;
+    --vt-y: 65vh;
+  }
+
   /* La nouvelle page s'ouvre comme une bulle depuis le point cliqué ; l'ancienne recule dans le flou */
-  ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.75s;animation-fill-mode:both}
-  ::view-transition-old(root){animation-name:vt-recule;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-  ::view-transition-new(root){animation-name:vt-bulle;animation-timing-function:cubic-bezier(.65,0,.2,1)}
-  .no-vt main,.no-vt .foot{animation:vt-entree .5s cubic-bezier(.2,.8,.2,1) both}
-  .no-vt.quitte main,.no-vt.quitte .foot{opacity:0;transform:translateY(-1.2rem);filter:blur(8px);transition:opacity .28s,transform .28s,filter .28s}
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation-duration: 0.75s;
+    animation-fill-mode: both;
+  }
+
+  ::view-transition-old(root) {
+    animation-name: vt-recule;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  ::view-transition-new(root) {
+    animation-name: vt-bulle;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  .no-vt main,
+  .no-vt .foot {
+    animation: vt-entree 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .no-vt.quitte main,
+  .no-vt.quitte .foot {
+    opacity: 0;
+    transform: translateY(-1.2rem);
+    filter: blur(8px);
+    transition: opacity 0.28s, transform 0.28s, filter 0.28s;
+  }
 }
-@keyframes vt-bulle{from{clip-path:circle(0 at var(--vt-x) var(--vt-y))}to{clip-path:circle(150vmax at var(--vt-x) var(--vt-y))}}
-@keyframes vt-recule{to{transform:scale(.93);filter:blur(8px) brightness(.9)}}
-@keyframes vt-entree{from{opacity:0;transform:translateY(1.8rem) scale(.99);filter:blur(10px)}}
+
+@keyframes vt-bulle {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x) var(--vt-y));
+  }
+}
+
+@keyframes vt-recule {
+  to {
+    transform: scale(0.93);
+    filter: blur(8px) brightness(0.9);
+  }
+}
+
+@keyframes vt-entree {
+  from {
+    opacity: 0;
+    transform: translateY(1.8rem) scale(0.99);
+    filter: blur(10px);
+  }
+}
 
 /* ── Replis : pas de flou, ou « réduire la transparence » ── */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .glass{background-color:rgba(238,246,255,.93)}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: rgba(238, 246, 255, 0.93);
+  }
 }
-@media (prefers-reduced-transparency:reduce){
-  .glass{background-color:rgba(238,246,255,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: rgba(238, 246, 255, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
